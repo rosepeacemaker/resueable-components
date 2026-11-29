@@ -6,7 +6,7 @@ export const chatWithAssistant = async (req, res) => {
   try {
     const { message } = req.body;
 
-    if (!message) {
+    if (typeof message !== "string" || !message.trim()) {
       return res.status(400).json({
         success: false,
         message: "Please provide a message.",
