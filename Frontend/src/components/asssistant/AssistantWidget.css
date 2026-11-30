@@ -14,6 +14,7 @@
   align-items: center;
   justify-content: center;
   color: #fff;
+  animation: assistantBounce 2.5s ease-in-out infinite;
   background: linear-gradient(135deg, #9475ca, #68499f);
   box-shadow: 0 8px 30px rgba(91, 62, 145, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.3);
   cursor: pointer;
@@ -212,5 +213,13 @@
     width: auto;
     height: min(520px, 100dvh - 115px);
     max-height: none;
+  }
+}
+@keyframes assistantBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
   }
 }/*# sourceMappingURL=AssistantWidget.css.map */

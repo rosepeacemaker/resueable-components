@@ -15,6 +15,7 @@
     align-items: center;
     justify-content: center;
     color: #fff;
+    animation: assistantBounce 2.5s ease-in-out infinite;
     background: linear-gradient(135deg, #9475ca, #68499f);
     box-shadow:
       0 8px 30px rgba(91, 62, 145, 0.35),
@@ -232,6 +233,7 @@
     &__trigger {
       width: 56px;
       height: 56px;
+      
     }
 
     &__panel {
@@ -243,5 +245,14 @@
       height: min(520px, calc(100dvh - 115px));
       max-height: none;
     }
+  }
+}
+@keyframes assistantBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-9px);
   }
 }

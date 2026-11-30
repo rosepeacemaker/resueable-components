@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { Orbit, X, Send, Sparkles } from "lucide-react";
+import { X, Send, Sparkles } from "lucide-react";
 import "./AssistantWidget.scss";
 
 const AssistantWidget = () => {
@@ -138,13 +138,19 @@ const AssistantWidget = () => {
         </div>
       )}
 
-    <button
-  className="assistant-widget__trigger"
-  onClick={() => setIsOpen(!isOpen)}
-  aria-label={isOpen ? "Close Alpha AI" : "Open Alpha AI"}
->
-  {isOpen ? <X size={25} /> : <Orbit size={27} />}
-</button>
+ {isOpen ? (
+  <X size={25} />
+) : (
+  <span className="assistant-widget__orb">
+    <span className="assistant-widget__orb-core">
+      <Sparkles size={26} />
+    </span>
+
+    <span className="assistant-widget__orb-particle orb-particle--one" />
+    <span className="assistant-widget__orb-particle orb-particle--two" />
+    <span className="assistant-widget__orb-particle orb-particle--three" />
+  </span>
+)}
     </div>
   );
 };
