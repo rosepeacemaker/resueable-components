@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { X, Send, Sparkles } from "lucide-react";
 import "./AssistantWidget.scss";
 
@@ -7,6 +7,17 @@ const AssistantWidget = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+
+const [position, setPosition] = useState(null);
+const dragRef = useRef({
+  active: false,
+  moved: false,
+  startX: 0,
+  startY: 0,
+  initialX: 0,
+  initialY: 0,
+});
+
 
   const [messages, setMessages] = useState([
     {
@@ -73,6 +84,56 @@ const AssistantWidget = () => {
     }
   };
 
+//  for drag //
+
+const handlePointerDown = (e) => {
+  if (e.button !== 0) return;
+
+  const rect = e.currentTarget.getBoundingClientRect();
+
+  dragRef.current = {
+    active: true,
+    moved: false,
+    startX: e.clientX,
+    startY: e.clientY,
+    initialX: rect.left,
+    initialY: rect.top,
+  };
+
+  e.currentTarget.setPointerCapture(e.pointerId);
+};
+
+const handlePointerMove = (e) => {
+  if (!dragRef.current.active) return;
+
+  const dx = e.clientX - dragRef.current.startX;
+  const dy = e.clientY - dragRef.current.startY;
+
+  if (Math.abs(dx) > 3 || Math.abs(dy) > 3) {
+    dragRef.current.moved = true;
+  }
+
+  if (!dragRef.current.moved) return;
+
+  const button = e.currentTarget;
+  const maxX = window.innerWidth - button.offsetWidth;
+  const maxY = window.innerHeight - button.offsetHeight;
+
+  setPosition({
+    x: Math.max(0, Math.min(maxX, dragRef.current.initialX + dx)),
+    y: Math.max(0, Math.min(maxY, dragRef.current.initialY + dy)),
+  });
+};
+
+const handlePointerUp = (e) => {
+  dragRef.current.active = false;
+
+  if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+    e.currentTarget.releasePointerCapture(e.pointerId);
+  }
+};
+
+  
   return (
     <div className="assistant-widget">
       {isOpen && (
@@ -138,19 +199,48 @@ const AssistantWidget = () => {
         </div>
       )}
 
- {isOpen ? (
-  <X size={25} />
-) : (
-  <span className="assistant-widget__orb">
-    <span className="assistant-widget__orb-core">
-      <Sparkles size={26} />
-    </span>
 
-    <span className="assistant-widget__orb-particle orb-particle--one" />
-    <span className="assistant-widget__orb-particle orb-particle--two" />
-    <span className="assistant-widget__orb-particle orb-particle--three" />
-  </span>
-)}
+<button
+  className="assistant-widget__trigger"
+  onPointerDown={handlePointerDown}
+  onPointerMove={handlePointerMove}
+  onPointerUp={handlePointerUp}
+  onClick={() => {
+    if (dragRef.current.moved) {
+      dragRef.current.moved = false;
+      return;
+    }
+
+    setIsOpen(!isOpen);
+  }}
+  style={
+    position
+      ? {
+          position: "fixed",
+          left: `${position.x}px`,
+          top: `${position.y}px`,
+          right: "auto",
+          bottom: "auto",
+        }
+      : {}
+  }
+  aria-label={isOpen ? "Close Alpha AI" : "Open Alpha AI"}
+>
+  {isOpen ? (
+    <X size={25} />
+  ) : (
+    <span className="assistant-widget__orb">
+      <span className="assistant-widget__orb-core">
+        <Sparkles size={26} />
+      </span>
+
+      <span className="assistant-widget__orb-particle orb-particle--one" />
+      <span className="assistant-widget__orb-particle orb-particle--two" />
+      <span className="assistant-widget__orb-particle orb-particle--three" />
+    </span>
+  )}
+</button>
+
     </div>
   );
 };
