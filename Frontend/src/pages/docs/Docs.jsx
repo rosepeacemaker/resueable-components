@@ -4,6 +4,7 @@ import "./Docs.scss";
 import DocsScene from "../../components/3d/DocsScene/DocsScene";
 import { navigation } from "../../config/docsNavigation";
 import ComponentPlayground from "./componentsPlayground/ComponentPlayground";
+import AssistantWidget from "../../components/asssistant/AssistantWidget";
 
 function Docs() {
   const [activeItem, setActiveItem] = useState("Introduction");
@@ -37,6 +38,7 @@ function Docs() {
 
   return (
     <main className="docs">
+
       <header className="docs__header">
         <div className="docs__brand">
           <span className="docs__brand-icon">A</span>
@@ -226,6 +228,7 @@ export default App;`}</code>
           </section>
         </section>
       </div>
+      <AssistantWidget />
     </main>
   );
 }
