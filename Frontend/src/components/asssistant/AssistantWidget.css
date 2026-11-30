@@ -5,18 +5,61 @@
   z-index: 9999;
   font-family: inherit;
 }
+.assistant-widget__orb {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 25%, rgba(255, 255, 255, 0.7), transparent 30%);
+}
+.assistant-widget__orb-core {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: radial-gradient(circle at 35% 25%, #ffffff, #d8c0ff 25%, #9866e9 60%, #58328f 100%);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.8), 0 0 25px rgba(210, 174, 255, 0.9);
+}
+.assistant-widget__orb-particle {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 9px 3px rgba(255, 255, 255, 0.8);
+}
+.assistant-widget .orb-particle--one {
+  top: 9px;
+  right: 13px;
+}
+.assistant-widget .orb-particle--two {
+  bottom: 12px;
+  left: 10px;
+  width: 4px;
+  height: 4px;
+}
+.assistant-widget .orb-particle--three {
+  top: 18px;
+  left: 9px;
+  width: 3px;
+  height: 3px;
+}
 .assistant-widget__trigger {
   width: 62px;
   height: 62px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(231, 211, 255, 0.8);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   color: #fff;
   animation: assistantBounce 2.5s ease-in-out infinite;
-  background: linear-gradient(135deg, #9475ca, #68499f);
-  box-shadow: 0 8px 30px rgba(91, 62, 145, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.3);
+  background: radial-gradient(circle at 30% 25%, #e9dcff 0%, #b18aff 22%, #8150d5 52%, #452477 100%);
+  box-shadow: 0 0 12px rgba(190, 143, 255, 0.8), 0 0 30px rgba(142, 91, 230, 0.65), 0 0 55px rgba(103, 201, 216, 0.25), inset 0 2px 8px rgba(255, 255, 255, 0.55);
   cursor: pointer;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
