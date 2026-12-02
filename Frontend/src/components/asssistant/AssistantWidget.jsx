@@ -206,11 +206,17 @@ const handlePointerUp = (e) => {
               </div>
             ))}
 
-            {isLoading && (
-              <div className="assistant-widget__typing">
-                Alpha AI is thinking...
-              </div>
-            )}
+           {isLoading && (
+  <div className="assistant-widget__typing">
+    <span>Alpha AI</span>
+    <div className="assistant-widget__dots">
+      <span />
+      <span />
+      <span />
+    </div>
+  </div>
+)}
+            
             <div ref={messagesEndRef} />
           </div>
 

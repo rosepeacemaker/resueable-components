@@ -174,10 +174,42 @@
   background: linear-gradient(135deg, #8062b5, #62468f);
 }
 .assistant-widget__typing {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   align-self: flex-start;
-  color: #b5a1d1;
+  color: #cbb5ed;
   font-size: 12px;
-  animation: assistantPulse 1.2s ease-in-out infinite;
+  font-weight: 500;
+}
+.assistant-widget__dots {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.assistant-widget__dots span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #c5a1ff;
+  box-shadow: 0 0 8px rgba(197, 161, 255, 0.8);
+  animation: assistantTyping 1.2s infinite ease-in-out;
+}
+.assistant-widget__dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.assistant-widget__dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+@keyframes assistantTyping {
+  0%, 60%, 100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-5px);
+  }
 }
 .assistant-widget__input-area {
   display: flex;
