@@ -1,5 +1,5 @@
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { X, Send, Sparkles } from "lucide-react";
 import "./AssistantWidget.scss";
 
@@ -17,6 +17,14 @@ const dragRef = useRef({
   initialX: 0,
   initialY: 0,
 });
+const messagesEndRef = useRef(null);
+
+useEffect(() => {
+  messagesEndRef.current?.scrollIntoView({
+    behavior: "smooth",
+  });
+}, [messages]);
+
 
 
   const [messages, setMessages] = useState([
@@ -200,6 +208,7 @@ const handlePointerUp = (e) => {
                 Alpha AI is thinking...
               </div>
             )}
+            <div ref={messagesEndRef} />
           </div>
 
           <form
