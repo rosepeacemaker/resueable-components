@@ -82,17 +82,28 @@ useEffect(() => {
         ...prev,
         { role: "assistant", content: assistantReply },
       ]);
-    } catch (error) {
-      setMessages((prev) => [
-        ...prev,
-        {
-          role: "assistant",
-          content: `Sorry, I couldn't connect right now. ${error.message}`,
-        },
-      ]);
-    } finally {
-      setIsLoading(false);
-    }
+   } catch (error) {
+  console.error("Alpha AI Error:", error);
+
+  let errorMessage = "Something went wrong. Please try again.";
+
+  if (error.name === "TypeError") {
+    errorMessage =
+      "Unable to connect to Alpha AI. Please check your internet or server connection.";
+  } else if (error.message) {
+    errorMessage = error.message;
+  }
+
+  setMessages((prev) => [
+    ...prev,
+    {
+      role: "assistant",
+      content: errorMessage,
+    },
+  ]);
+} finally {
+  setIsLoading(false);
+}
   };
 
 //  for drag //
