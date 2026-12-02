@@ -128,6 +128,32 @@ const handlePointerMove = (e) => {
 const handlePointerUp = (e) => {
   dragRef.current.active = false;
 
+  const rect = e.currentTarget.getBoundingClientRect();
+
+  const buttonWidth = rect.width;
+  const buttonHeight = rect.height;
+
+  const snapToLeft = rect.left + buttonWidth / 2 < window.innerWidth / 2;
+
+  const newX = snapToLeft
+    ? 16
+    : window.innerWidth - buttonWidth - 16;
+
+  const newY = Math.max(
+    16,
+    Math.min(
+      rect.top,
+      window.innerHeight - buttonHeight - 16
+    )
+  );
+
+  if (dragRef.current.moved) {
+    setPosition({
+      x: newX,
+      y: newY,
+    });
+  }
+
   if (e.currentTarget.hasPointerCapture(e.pointerId)) {
     e.currentTarget.releasePointerCapture(e.pointerId);
   }
