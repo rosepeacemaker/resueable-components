@@ -9,6 +9,14 @@ const AssistantWidget = () => {
   const [isLoading, setIsLoading] = useState(false);
 
 const [position, setPosition] = useState(null);
+
+const [messages, setMessages] = useState([
+    {
+      role: "assistant",
+      content: "Hey! 👋 I'm Alpha AI. How can I help you today?",
+    },
+  ]);
+
 const dragRef = useRef({
   active: false,
   moved: false,
@@ -27,12 +35,7 @@ useEffect(() => {
 
 
 
-  const [messages, setMessages] = useState([
-    {
-      role: "assistant",
-      content: "Hey! 👋 I'm Alpha AI. How can I help you today?",
-    },
-  ]);
+  
 
   const handleSubmit = async (e) => {
     e.preventDefault();
