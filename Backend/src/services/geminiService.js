@@ -29,35 +29,53 @@ RESPONSE RULES:
 Remember: You are Alpha AI, not a generic chatbot.
 `;
 
+
 export const generateAIResponse = async (prompt) => {
-  try {
-    const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = process.env.GEMINI_API_KEY;
 
-    if (!apiKey) {
-      throw new Error("Gemini API key is missing.");
-    }
+  if (!apiKey) {
+    throw new Error("Gemini API key is missing.");
+  }
 
-    const ai = new GoogleGenAI({
-      apiKey,
-    });
+  const ai = new GoogleGenAI({ apiKey });
 
-    //  for timing checks
+  const maxRetries = 3;
+
+  for (let attempt = 1; attempt <= maxRetries; attempt++) {
     const startTime = Date.now();
 
-    const response = await ai.models.generateContent({
-      model: "gemini-3.8-flash",
-      contents: prompt,
-      config: {
-        systemInstruction: ALPHA_AI_INSTRUCTIONS,
-      },
-    }); 
+    try {
+      const response = await ai.models.generateContent({
+        model: "gemini-3.8-flash",
+        contents: prompt,
+        config: {
+          systemInstruction: ALPHA_AI_INSTRUCTIONS,
+        },
+      });
 
-    // for timing checks
-    console.log(`Gemini API response time: ${Date.now() - startTime} ms`); 
+      console.log(
+        `Gemini API response time: ${Date.now() - startTime} ms`
+      );
 
-    return response.text;
-  } catch (error) {
-    console.error("Gemini API Error:", error.message);
-    throw error;
+      return response.text;
+    } catch (error) {
+      console.error(`Gemini attempt ${attempt} failed:`, error.message);
+
+      const isTemporaryError =
+        error.status === 503 ||
+        error.status === 429 ||
+        error.status >= 500;
+
+      if (!isTemporaryError || attempt === maxRetries) {
+        throw error;
+      }
+
+      const delay = 1000 * 2 ** (attempt - 1);
+
+      console.log(`Retrying in ${delay} ms...`);
+
+      await new Promise((resolve) => setTimeout(resolve, delay));
+    }
   }
 };
+
