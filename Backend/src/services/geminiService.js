@@ -41,13 +41,19 @@ export const generateAIResponse = async (prompt) => {
       apiKey,
     });
 
+    //  for timing checks
+    const startTime = Date.now();
+
     const response = await ai.models.generateContent({
       model: "gemini-3.8-flash",
       contents: prompt,
       config: {
         systemInstruction: ALPHA_AI_INSTRUCTIONS,
       },
-    });
+    }); 
+
+    // for timing checks
+    console.log(`Gemini API response time: ${Date.now() - startTime} ms`); 
 
     return response.text;
   } catch (error) {
