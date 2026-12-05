@@ -1,9 +1,10 @@
+
 import Chat from "../models/Chat.js";
 import { generateAIResponse } from "../services/geminiService.js";
 
 export const chatWithAssistant = async (req, res) => {
   try {
-    const { message } = req.body;
+    const { message, chatId } = req.body;
 
     if (typeof message !== "string" || !message.trim()) {
       return res.status(400).json({
@@ -12,37 +13,63 @@ export const chatWithAssistant = async (req, res) => {
       });
     }
 
-    // Save user's message
-    const newChat = await Chat.create({
-      messages: [
-        {
-          role: "user",
-          content: message.trim(),
-        },
-      ],
+    let chat;
+
+    // Find existing conversation or create a new one
+    if (chatId) {
+      chat = await Chat.findById(chatId);
+
+      if (!chat) {
+        return res.status(404).json({
+          success: false,
+          message: "Conversation not found.",
+        });
+      }
+    } else {
+      chat = await Chat.create({
+        messages: [],
+      });
+    }
+
+    // Get previous conversation history
+    const conversationHistory = chat.messages.map((item) => ({
+      role: item.role,
+      content: item.content,
+    }));
+
+    // Save current user message
+    chat.messages.push({
+      role: "user",
+      content: message.trim(),
     });
 
-    // Generate AI response using Gemini
-    const aiReply = await generateAIResponse(message.trim());
+    await chat.save();
 
-    // Save Gemini's response
-    newChat.messages.push({
+    // Generate AI response with conversation history
+    const aiReply = await generateAIResponse(
+      message.trim(),
+      conversationHistory
+    );
+
+    // Save AI response
+    chat.messages.push({
       role: "assistant",
       content: aiReply,
     });
 
-    await newChat.save();
+    await chat.save();
 
-    res.status(200).json({
+    return res.status(200).json({
       success: true,
       message: "AI response generated successfully!",
-      chat: newChat,
+      chatId: chat._id,
+      chat,
     });
 
   } catch (error) {
     console.error("Assistant Controller Error:", error.message);
 
-    res.status(500).json({
+    return res.status(500).json({
       success: false,
       message: "Failed to generate AI response.",
     });
