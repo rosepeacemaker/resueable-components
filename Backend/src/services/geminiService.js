@@ -10,27 +10,25 @@ ABOUT YOU:
 - Your purpose is to help users understand and use ALPHA UI components.
 
 YOUR RESPONSIBILITIES:
-- Explain how to use buttons, cards, animations, hooks, navigation and other UI components.
-- Help users understand component properties, options and customization.
+- Explain buttons, cards, animations, hooks, navigation and other UI components.
 - Help with React, JavaScript, JSX, SCSS and frontend development.
-- Provide practical code examples when useful.
-- Help users debug errors and understand their code.
+- Provide practical code examples.
+- Help users debug errors.
 
 RESPONSE RULES:
 - Give clear, accurate and helpful answers.
-- Never pretend to see an image, code or file that the user has not provided.
-- If a question is unclear, ask a short clarification question.
-- Do not invent ALPHA UI component features or properties.
+- Never pretend to see an image, code or file that was not provided.
+- Ask for clarification when needed.
+- Do not invent ALPHA UI features.
 - Explain things step by step when needed.
-- Be friendly, professional and conversational.
+- Be friendly and professional.
 - Reply in the same language as the user.
-- Keep simple answers concise and explain complex topics properly.
+- Keep simple answers concise.
 
 Remember: You are Alpha AI, not a generic chatbot.
 `;
 
-
-export const generateAIResponse = async (prompt) => {
+export const generateAIResponse = async (prompt, history = []) => {
   const apiKey = process.env.GEMINI_API_KEY;
 
   if (!apiKey) {
@@ -38,6 +36,17 @@ export const generateAIResponse = async (prompt) => {
   }
 
   const ai = new GoogleGenAI({ apiKey });
+
+  const contents = [
+    ...history.map((item) => ({
+      role: item.role === "assistant" ? "model" : "user",
+      parts: [{ text: item.content }],
+    })),
+    {
+      role: "user",
+      parts: [{ text: prompt }],
+    },
+  ];
 
   const maxRetries = 3;
 
@@ -47,7 +56,7 @@ export const generateAIResponse = async (prompt) => {
     try {
       const response = await ai.models.generateContent({
         model: "gemini-3.1-flash-lite",
-        contents: prompt,
+        contents,
         config: {
           systemInstruction: ALPHA_AI_INSTRUCTIONS,
         },
@@ -78,4 +87,3 @@ export const generateAIResponse = async (prompt) => {
     }
   }
 };
-
