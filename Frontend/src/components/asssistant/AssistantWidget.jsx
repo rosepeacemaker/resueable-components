@@ -7,6 +7,7 @@ const AssistantWidget = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [chatId, setChatId] = useState(null);
 
 const [position, setPosition] = useState(null);
 
@@ -37,74 +38,84 @@ useEffect(() => {
 
   
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  
+const handleSubmit = async (e) => {
+  e.preventDefault();
 
-    const userMessage = input.trim();
+  const userMessage = input.trim();
 
-    if (!userMessage || isLoading) return;
-
-    setMessages((prev) => [
-      ...prev,
-      { role: "user", content: userMessage },
-    ]);
-
-    setInput("");
-    setIsLoading(true);
-
-    try {
-      const response = await fetch(
-        "http://localhost:5000/api/assistant/chat",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({ message: userMessage }),
-        }
-      );
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || "Something went wrong.");
-      }
-
-      const assistantReply = [...(data.chat?.messages || [])]
-        .reverse()
-        .find((message) => message.role === "assistant")?.content;
-
-      if (!assistantReply) {
-        throw new Error("No AI response received.");
-      }
-
-      setMessages((prev) => [
-        ...prev,
-        { role: "assistant", content: assistantReply },
-      ]);
-   } catch (error) {
-  console.error("Alpha AI Error:", error);
-
-  let errorMessage = "Something went wrong. Please try again.";
-
-  if (error.name === "TypeError") {
-    errorMessage =
-      "Unable to connect to Alpha AI. Please check your internet or server connection.";
-  } else if (error.message) {
-    errorMessage = error.message;
-  }
+  if (!userMessage || isLoading) return;
 
   setMessages((prev) => [
     ...prev,
-    {
-      role: "assistant",
-      content: errorMessage,
-    },
+    { role: "user", content: userMessage },
   ]);
-} finally {
-  setIsLoading(false);
-}
-  };
+
+  setInput("");
+  setIsLoading(true);
+
+  try {
+    const response = await fetch(
+      "http://localhost:5000/api/assistant/chat",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          message: userMessage,
+          chatId,
+        }),
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "Something went wrong.");
+    }
+
+    // Store conversation ID for future messages
+    setChatId(data.chatId);
+
+    const assistantReply = [...(data.chat?.messages || [])]
+      .reverse()
+      .find((message) => message.role === "assistant")?.content;
+
+    if (!assistantReply) {
+      throw new Error("No AI response received.");
+    }
+
+    setMessages((prev) => [
+      ...prev,
+      { role: "assistant", content: assistantReply },
+    ]);
+
+  } catch (error) {
+    console.error("Alpha AI Error:", error);
+
+    let errorMessage = "Something went wrong. Please try again.";
+
+    if (error.name === "TypeError") {
+      errorMessage =
+        "Unable to connect to Alpha AI. Please check your internet or server connection.";
+    } else if (error.message) {
+      errorMessage = error.message;
+    }
+
+    setMessages((prev) => [
+      ...prev,
+      {
+        role: "assistant",
+        content: errorMessage,
+      },
+    ]);
+
+  } finally {
+    setIsLoading(false);
+  }
+};
+
 
 //  for drag //
 
