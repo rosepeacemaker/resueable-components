@@ -1,88 +1,42 @@
-
 export const ALPHA_UI_KNOWLEDGE = `
 # ALPHA UI COMPONENT DOCUMENTATION
 
-ALPHA UI is a reusable UI component library.
+ALPHA UI is a reusable React UI component library.
 
-## 1. GlassButton
+## GlassButton
 
-Description:
 GlassButton is a reusable React button component
-with glassmorphism styling, multiple variants,
-different sizes, loading state and disabled state.
+with glassmorphism styling.
 
- Props
+### Props
 
-- children:
-  Content displayed inside the button.
-
-- variant:
-  Default: "primary"
-  Available styles: "primary", "secondary", "danger".
-
-- size:
-  Default: "medium"
-  Available sizes: "small", "medium", "large".
-
-- type:
-  Default: "button"
-  Sets the HTML button type.
-
-- onClick:
-  Callback executed when the button is clicked.
-
-- disabled:
-  Default: false
-  Disables the button when true.
-
-- loading:
-  Default: false
-  Displays "Loading..." and disables the button.
-
-- className:
-  Default: ""
-  Adds additional CSS classes.
-
-- ...rest:
-  Additional HTML button attributes are forwarded
-  to the underlying button element.
+- children: Content displayed inside the button.
+- variant: "primary", "secondary", or "danger".
+  Default: "primary".
+- size: "small", "medium", or "large".
+  Default: "medium".
+- type: HTML button type. Default: "button".
+- onClick: Function called when clicked.
+- disabled: Disables the button. Default: false.
+- loading: Displays "Loading..." and disables the button.
+- className: Adds additional CSS classes.
+- ...rest: Additional HTML button attributes.
 
 ### Styling
 
-- Glassmorphism background.
-- Backdrop blur effect.
+- Glass background with backdrop blur.
 - 14px border radius.
-- Primary variant uses glass background.
-- Secondary variant uses transparent background
-  with a text-colored border.
-- Danger variant uses red background (#dc2626)
-  and white text.
-- Small size: 8px 16px padding.
-- Medium size: 12px 24px padding.
-- Large size: 16px 32px padding.
-- Hover effect moves the button 4px upward.
-- Hover adds a purple glow shadow.
+- Hover moves the button 4px upward.
+- Hover adds a purple glow.
 - Disabled state uses 50% opacity.
-- Focus-visible displays an outline for keyboard users.
-
-### Example
-
-<GlassButton variant="primary" size="medium">
-  Click Me
-</GlassButton>
-
-<GlassButton variant="secondary" size="small">
-  Cancel
-</GlassButton>
-
-<GlassButton variant="danger" size="large">
-  Delete
-</GlassButton>
+- Focus-visible displays an outline.
+- Small padding: 8px 16px.
+- Medium padding: 12px 24px.
+- Large padding: 16px 32px.
 
 ### Important Notes
 
-- GlassButton is a React component.
-- Its default export and named export are both available.
-- Loading and disabled states prevent button interaction.
-- Do not invent additional variants, sizes or props.
+- Default and named exports are available.
+- Loading and disabled states prevent interaction.
+- Do not invent additional props, variants, or sizes.
 `;
