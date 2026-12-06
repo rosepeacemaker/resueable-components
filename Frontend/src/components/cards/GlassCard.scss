@@ -1,0 +1,69 @@
+.rose-card {
+  border: 1px solid var(--rose-glass-border);
+  background: var(--rose-glass);
+  backdrop-filter: blur(var(--rose-blur));
+  color: var(--rose-text);
+  border-radius: 20px;
+  padding: 24px;
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+  overflow: hidden;
+}
+
+// Card Hover
+.rose-card.hover-enabled:hover {
+  transform: translateY(-6px);
+  background: rgba(167, 139, 250, 0.12);
+  box-shadow: 0 12px 35px rgba(167, 139, 250, 0.18);
+}
+
+// Card Title
+.rose-card-title {
+  margin: 0 0 10px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--rose-text);
+}
+
+// Card Description
+.rose-card-description {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--rose-text);
+  opacity: 0.75;
+}
+
+// Card Content
+.rose-card-content {
+  margin-top: 16px;
+}
+
+// Padding Variants
+.rose-card.small {
+  padding: 16px;
+}
+
+.rose-card.medium {
+  padding: 24px;
+}
+
+.rose-card.large {
+  padding: 32px;
+}
+
+// Visual Variants
+.rose-card.default {
+  background: var(--rose-glass);
+}
+
+.rose-card.outlined {
+  background: transparent;
+  border: 1px solid var(--rose-text);
+}
+
+.rose-card.elevated {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
