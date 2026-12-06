@@ -5,6 +5,7 @@ import DocsScene from "../../components/3d/DocsScene/DocsScene";
 import { navigation } from "../../config/docsNavigation";
 import ComponentPlayground from "./componentsPlayground/ComponentPlayground";
 import AssistantWidget from "../../components/asssistant/AssistantWidget";
+import GlassCard from "../../components/cards";
 
 function Docs() {
   const [activeItem, setActiveItem] = useState("Introduction");
@@ -200,6 +201,23 @@ function Docs() {
 
             <ComponentPlayground />
           </section>
+
+          <section className="docs__section" id="glass-card-demo">
+  <h2>GlassCard Component</h2>
+
+  <p>
+    A reusable glassmorphism card with customizable content.
+  </p>
+
+  <GlassCard
+    title="Welcome to ALPHA UI"
+    description="Build beautiful interfaces with reusable components."
+    variant="default"
+    padding="medium"
+  >
+    <button>Explore Components</button>
+  </GlassCard>
+</section>
 
           <section className="docs__section" id="usage">
             <h2>Usage</h2>
