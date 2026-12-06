@@ -1,5 +1,6 @@
 
 import { GoogleGenAI } from "@google/genai";
+import { ALPHA_UI_KNOWLEDGE } from "../knowledge/AlphaUiKnowledge.js";
 
 const ALPHA_AI_INSTRUCTIONS = `
 You are Alpha AI, the official AI assistant of ALPHA UI.
@@ -58,7 +59,10 @@ export const generateAIResponse = async (prompt, history = []) => {
         model: "gemini-3.1-flash-lite",
         contents,
         config: {
-          systemInstruction: ALPHA_AI_INSTRUCTIONS,
+         systemInstruction: `${ALPHA_AI_INSTRUCTIONS}
+
+OFFICIAL ALPHA UI KNOWLEDGE:
+${ALPHA_UI_KNOWLEDGE}`,
         },
       });
 
