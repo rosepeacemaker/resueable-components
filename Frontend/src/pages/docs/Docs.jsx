@@ -6,6 +6,7 @@ import { navigation } from "../../config/docsNavigation";
 import ComponentPlayground from "./componentsPlayground/ComponentPlayground";
 import AssistantWidget from "../../components/asssistant/AssistantWidget";
 import GlassCard from "../../components/cards";
+import GlassButton from "../../components/buttons/GlassButton/GlassButton";
 
 function Docs() {
   const [activeItem, setActiveItem] = useState("Introduction");
@@ -201,6 +202,25 @@ function Docs() {
 
             <ComponentPlayground />
           </section>
+
+          {/* testing */}
+          <section className="docs__section">
+  <h2>GlassButton Variants Testing</h2>
+
+  <div style={{
+    display: "flex",
+    gap: "12px",
+    flexWrap: "wrap"
+  }}>
+    <GlassButton variant="primary">Primary</GlassButton>
+    <GlassButton variant="secondary">Secondary</GlassButton>
+    <GlassButton variant="outline">Outline</GlassButton>
+    <GlassButton variant="ghost">Ghost</GlassButton>
+    <GlassButton variant="danger">Danger</GlassButton>
+    <GlassButton loading>Loading</GlassButton>
+    <GlassButton disabled>Disabled</GlassButton>
+  </div>
+</section>
 
           <section className="docs__section" id="glass-card-demo">
   <h2>GlassCard Component</h2>

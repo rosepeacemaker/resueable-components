@@ -1,69 +1,79 @@
+
 .rose-card {
-  border: 1px solid var(--rose-glass-border);
-  background: var(--rose-glass);
-  backdrop-filter: blur(var(--rose-blur));
-  color: var(--rose-text);
-  border-radius: 20px;
-  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  padding: 28px;
+  border: 1px solid rgba(190, 169, 230, 0.25);
+  border-radius: 22px;
+
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(161, 139, 203, 0.22),
+      transparent 45%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(113, 85, 168, 0.20),
+      rgba(39, 31, 57, 0.72)
+    );
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  color: #f5f0ff;
+  box-shadow:
+    0 18px 45px rgba(0, 0, 0, 0.20),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
   transition:
     transform 0.3s ease,
-    background 0.3s ease,
+    border-color 0.3s ease,
     box-shadow 0.3s ease;
-  overflow: hidden;
+
+  &.hover-enabled:hover {
+    transform: translateY(-6px);
+    border-color: rgba(190, 169, 230, 0.55);
+    box-shadow:
+      0 24px 55px rgba(0, 0, 0, 0.28),
+      0 0 28px rgba(113, 85, 168, 0.15);
+  }
+
+  &.small { padding: 18px; }
+  &.medium { padding: 28px; }
+  &.large { padding: 36px; }
+
+  &.default {
+    background:
+      radial-gradient(circle at top right, rgba(161, 139, 203, 0.22), transparent 45%),
+      linear-gradient(135deg, rgba(113, 85, 168, 0.20), rgba(39, 31, 57, 0.72));
+  }
+
+  &.outlined {
+    background: rgba(113, 85, 168, 0.06);
+    border: 1px solid rgba(190, 169, 230, 0.45);
+  }
+
+  &.elevated {
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.32);
+  }
 }
 
-// Card Hover
-.rose-card.hover-enabled:hover {
-  transform: translateY(-6px);
-  background: rgba(167, 139, 250, 0.12);
-  box-shadow: 0 12px 35px rgba(167, 139, 250, 0.18);
-}
-
-// Card Title
 .rose-card-title {
   margin: 0 0 10px;
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--rose-text);
+  color: #f5f0ff;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.4px;
 }
 
-// Card Description
 .rose-card-description {
   margin: 0;
+  color: rgba(239, 231, 255, 0.72);
   font-size: 0.95rem;
-  line-height: 1.6;
-  color: var(--rose-text);
-  opacity: 0.75;
+  line-height: 1.7;
 }
 
-// Card Content
 .rose-card-content {
-  margin-top: 16px;
-}
-
-// Padding Variants
-.rose-card.small {
-  padding: 16px;
-}
-
-.rose-card.medium {
-  padding: 24px;
-}
-
-.rose-card.large {
-  padding: 32px;
-}
-
-// Visual Variants
-.rose-card.default {
-  background: var(--rose-glass);
-}
-
-.rose-card.outlined {
-  background: transparent;
-  border: 1px solid var(--rose-text);
-}
-
-.rose-card.elevated {
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+  margin-top: 20px;
 }
