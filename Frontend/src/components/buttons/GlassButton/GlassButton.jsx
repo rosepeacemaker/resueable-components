@@ -16,6 +16,7 @@ function GlassButton({
     "rose-button",
     variant,
     size,
+    loading ? "is-loading" : "",
     className,
   ]
     .filter(Boolean)
@@ -30,7 +31,8 @@ function GlassButton({
       aria-busy={loading}
       {...rest}
     >
-      {loading ? "Loading..." : children}
+      {loading && <span className="rose-button-spinner" aria-hidden="true" />}
+      <span>{children}</span>
     </button>
   );
 }
