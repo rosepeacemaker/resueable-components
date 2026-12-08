@@ -231,9 +231,9 @@
 }
 .component-details__copy {
   position: absolute;
-  top: 12px;
-  right: 12px;
-  padding: 8px 13px;
+  top: 18px;
+  right: 20px;
+  padding: 9px 16px;
   border: 1px solid rgba(190, 165, 230, 0.3);
   border-radius: 8px;
   background: #302440;

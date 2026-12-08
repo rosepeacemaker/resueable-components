@@ -285,18 +285,19 @@
     position: relative;
   }
 
-  &__copy {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    padding: 8px 13px;
-    border: 1px solid rgba(190, 165, 230, 0.3);
-    border-radius: 8px;
-    background: #302440;
-    color: #eee8fa;
-    cursor: pointer;
-    font-size: 12px;
-    transition: 0.2s ease;
+&__copy {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+
+  padding: 9px 16px;
+  border: 1px solid rgba(190, 165, 230, 0.3);
+  border-radius: 8px;
+  background: #302440;
+  color: #eee8fa;
+  cursor: pointer;
+  font-size: 12px;
+  transition: 0.2s ease;
 
     &:hover {
       background: #7155a8;
