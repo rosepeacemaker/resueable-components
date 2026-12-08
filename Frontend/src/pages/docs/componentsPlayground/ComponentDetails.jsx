@@ -1,10 +1,29 @@
 
+import { useState } from "react";
 import GlassButton from "../../../components/buttons/GlassButton/GlassButton";
 import GlassCard from "../../../components/cards";
 import "./ComponentDetails.scss";
 
 function ComponentDetails({ activeItem, data }) {
   const isButton = activeItem === "Buttons";
+
+  const [cardTitle, setCardTitle] = useState("Welcome to ALPHA UI");
+  const [cardDescription, setCardDescription] = useState(
+    "Build beautiful interfaces with reusable components."
+  );
+  const [cardVariant, setCardVariant] = useState("default");
+  const [cardPadding, setCardPadding] = useState("medium");
+  const [cardHover, setCardHover] = useState(true);
+
+  const generatedCode = `<GlassCard
+  title="${cardTitle}"
+  description="${cardDescription}"
+  variant="${cardVariant}"
+  padding="${cardPadding}"
+  hover={${cardHover}}
+>
+  <button>Explore Components</button>
+</GlassCard>`;
 
   return (
     <div className="component-details">
@@ -46,27 +65,98 @@ function ComponentDetails({ activeItem, data }) {
             </div>
           ) : (
             <div className="component-details__card-list">
-              {data.variants.map((variant) => (
-                <GlassCard
-                  key={variant}
-                  title={`${variant} Card`}
-                  description="Beautiful reusable content for your next project."
-                  variant={variant}
-                  padding="medium"
-                >
-                  <span className="component-details__card-label">
-                    ALPHA UI
-                  </span>
-                </GlassCard>
-              ))}
+              <GlassCard
+                title={cardTitle}
+                description={cardDescription}
+                variant={cardVariant}
+                padding={cardPadding}
+                hover={cardHover}
+              >
+                <span className="component-details__card-label">
+                  ALPHA UI
+                </span>
+                <p>Reusable components. Beautiful experiences.</p>
+              </GlassCard>
             </div>
           )}
         </div>
       </section>
 
+      {!isButton && (
+        <section className="component-details__section">
+          <div className="component-details__heading">
+            <span>02 / CUSTOMIZE</span>
+            <h2>Make it yours</h2>
+            <p>Change the properties and watch your card update.</p>
+          </div>
+
+          <div className="component-details__customizer">
+            <div className="component-details__field">
+              <label htmlFor="card-title">Card title</label>
+              <input
+                id="card-title"
+                value={cardTitle}
+                onChange={(e) => setCardTitle(e.target.value)}
+                placeholder="Enter card title"
+              />
+            </div>
+
+            <div className="component-details__field">
+              <label htmlFor="card-description">Description</label>
+              <textarea
+                id="card-description"
+                value={cardDescription}
+                onChange={(e) => setCardDescription(e.target.value)}
+                placeholder="Enter card description"
+                rows={3}
+              />
+            </div>
+
+            <div className="component-details__field">
+              <label htmlFor="card-variant">Variant</label>
+              <select
+                id="card-variant"
+                value={cardVariant}
+                onChange={(e) => setCardVariant(e.target.value)}
+              >
+                {data.variants.map((variant) => (
+                  <option key={variant} value={variant}>
+                    {variant}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="component-details__field">
+              <label htmlFor="card-padding">Padding</label>
+              <select
+                id="card-padding"
+                value={cardPadding}
+                onChange={(e) => setCardPadding(e.target.value)}
+              >
+                {data.sizes.map((size) => (
+                  <option key={size} value={size}>
+                    {size}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <label className="component-details__toggle">
+              <input
+                type="checkbox"
+                checked={cardHover}
+                onChange={(e) => setCardHover(e.target.checked)}
+              />
+              Enable hover effect
+            </label>
+          </div>
+        </section>
+      )}
+
       <section className="component-details__section">
         <div className="component-details__heading">
-          <span>02 / INSTALLATION</span>
+          <span>03 / INSTALLATION</span>
           <h2>Import the component</h2>
         </div>
 
@@ -77,7 +167,7 @@ function ComponentDetails({ activeItem, data }) {
 
       <section className="component-details__section">
         <div className="component-details__heading">
-          <span>03 / PROPERTIES</span>
+          <span>04 / PROPERTIES</span>
           <h2>Component API</h2>
         </div>
 
@@ -108,12 +198,12 @@ function ComponentDetails({ activeItem, data }) {
 
       <section className="component-details__section">
         <div className="component-details__heading">
-          <span>04 / USAGE</span>
+          <span>05 / USAGE</span>
           <h2>Start building</h2>
         </div>
 
         <pre className="component-details__code">
-          <code>{data.usage}</code>
+          <code>{isButton ? data.usage : generatedCode}</code>
         </pre>
       </section>
     </div>
