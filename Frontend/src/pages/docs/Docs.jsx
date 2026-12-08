@@ -7,6 +7,7 @@ import ComponentPlayground from "./componentsPlayground/ComponentPlayground";
 import AssistantWidget from "../../components/asssistant/AssistantWidget";
 import GlassCard from "../../components/cards";
 import GlassButton from "../../components/buttons/GlassButton/GlassButton";
+import { componentDocs } from "../../config/componentDocs";
 
 function Docs() {
   const [activeItem, setActiveItem] = useState("Introduction");
