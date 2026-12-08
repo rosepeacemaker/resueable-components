@@ -1,0 +1,145 @@
+
+.component-details {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  padding: 28px 0 60px;
+
+  &__intro {
+    padding: 30px;
+    border: 1px solid var(--rose-glass-border);
+    border-radius: 22px;
+    background:
+      radial-gradient(circle at 90% 10%, rgba(161, 139, 203, 0.2), transparent 35%),
+      var(--rose-glass);
+    backdrop-filter: blur(var(--rose-blur));
+
+    h1 {
+      margin: 16px 0 10px;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--rose-text);
+    }
+
+    p {
+      color: var(--rose-text);
+      opacity: 0.75;
+      line-height: 1.7;
+    }
+  }
+
+  &__eyebrow,
+  &__heading > span {
+    color: var(--rose-primary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  &__description {
+    max-width: 700px;
+  }
+
+  &__section {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  &__heading {
+    h2 {
+      margin: 8px 0 0;
+      color: var(--rose-text);
+      font-size: 1.5rem;
+    }
+  }
+
+  &__preview {
+    min-height: 190px;
+    padding: 28px;
+    border: 1px solid var(--rose-glass-border);
+    border-radius: 20px;
+    background: var(--rose-glass);
+    backdrop-filter: blur(var(--rose-blur));
+  }
+
+  &__button-list {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    min-height: 130px;
+  }
+
+  &__card-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 18px;
+  }
+
+  &__card-label {
+    display: inline-block;
+    color: var(--rose-primary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+  }
+
+  &__code {
+    overflow-x: auto;
+    padding: 22px;
+    border: 1px solid var(--rose-glass-border);
+    border-radius: 16px;
+    background: rgba(30, 23, 43, 0.94);
+    color: #eee8fa;
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre;
+  }
+
+  &__table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--rose-glass-border);
+    border-radius: 16px;
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--rose-text);
+    font-size: 13px;
+
+    th,
+    td {
+      padding: 15px;
+      text-align: left;
+      border-bottom: 1px solid var(--rose-glass-border);
+    }
+
+    th {
+      color: var(--rose-primary);
+      font-weight: 700;
+    }
+
+    td code {
+      color: var(--rose-primary);
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+  }
+}
+
+@media (max-width: 650px) {
+  .component-details {
+    &__intro,
+    &__preview {
+      padding: 18px;
+    }
+
+    &__table {
+      min-width: 650px;
+    }
+  }
+}
