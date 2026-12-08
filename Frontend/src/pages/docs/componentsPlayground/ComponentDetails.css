@@ -114,4 +114,50 @@
   .component-details__table {
     min-width: 650px;
   }
+}
+/* ===== ALPHA UI Documentation Contrast Fix ===== */
+.component-details {
+  color: #f4efff;
+}
+.component-details__intro {
+  color: #211b2b;
+}
+.component-details__intro h1 {
+  color: #211b2b;
+}
+.component-details__intro p {
+  color: #40394b;
+  opacity: 1;
+}
+.component-details__heading h2 {
+  color: #f4efff;
+  font-weight: 650;
+}
+.component-details__heading > span {
+  color: #b69ae9;
+}
+.component-details__preview {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(190, 165, 230, 0.2);
+}
+.component-details__table {
+  color: #eee8fa;
+}
+.component-details__table th {
+  color: #c3a8ff;
+  background: rgba(161, 139, 203, 0.09);
+}
+.component-details__table td {
+  color: #e5ddef;
+}
+.component-details__table td code {
+  color: #c3a8ff;
+  font-weight: 600;
+}
+.component-details__table th,
+.component-details__table td {
+  border-bottom-color: rgba(190, 165, 230, 0.17);
+}
+.component-details__code {
+  color: #eee8fa;
 }/*# sourceMappingURL=ComponentDetails.css.map */
