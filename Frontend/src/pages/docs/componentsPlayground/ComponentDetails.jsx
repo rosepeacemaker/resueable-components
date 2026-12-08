@@ -25,6 +25,20 @@ function ComponentDetails({ activeItem, data }) {
   <button>Explore Components</button>
 </GlassCard>`;
 
+const codeToCopy = isButton ? data.usage : generatedCode;
+
+const [copied, setCopied] = useState(false);
+
+const handleCopy = async () => {
+  try {
+    await navigator.clipboard.writeText(codeToCopy);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  } catch (error) {
+    console.error("Unable to copy code:", error);
+  }
+};
+
   return (
     <div className="component-details">
       <div className="component-details__intro">
@@ -160,9 +174,18 @@ function ComponentDetails({ activeItem, data }) {
           <h2>Import the component</h2>
         </div>
 
-        <pre className="component-details__code">
-          <code>{data.installation}</code>
-        </pre>
+        <div className="component-details__code-wrapper">
+  <button
+    className="component-details__copy"
+    onClick={handleCopy}
+  >
+    {copied ? "✓ Copied!" : "Copy Code"}
+  </button>
+
+  <pre className="component-details__code">
+    <code>{codeToCopy}</code>
+  </pre>
+</div>
       </section>
 
       <section className="component-details__section">

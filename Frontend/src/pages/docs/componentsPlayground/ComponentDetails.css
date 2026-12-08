@@ -225,4 +225,26 @@
   .component-details__customizer {
     grid-template-columns: 1fr;
   }
+}
+.component-details__code-wrapper {
+  position: relative;
+}
+.component-details__copy {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 8px 13px;
+  border: 1px solid rgba(190, 165, 230, 0.3);
+  border-radius: 8px;
+  background: #302440;
+  color: #eee8fa;
+  cursor: pointer;
+  font-size: 12px;
+  transition: 0.2s ease;
+}
+.component-details__copy:hover {
+  background: #7155a8;
+}
+.component-details__code-wrapper .component-details__code {
+  padding-top: 55px;
 }/*# sourceMappingURL=ComponentDetails.css.map */
