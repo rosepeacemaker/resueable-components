@@ -8,9 +8,12 @@ import AssistantWidget from "../../components/asssistant/AssistantWidget";
 import GlassCard from "../../components/cards";
 import GlassButton from "../../components/buttons/GlassButton/GlassButton";
 import { componentDocs } from "../../config/componentDocs";
+import ComponentDetails from "./componentsPlayground/ComponentDetails";
 
 function Docs() {
   const [activeItem, setActiveItem] = useState("Introduction");
+  const selectedComponent = componentDocs[activeItem];
+  
 
   const features = [
     {
@@ -111,6 +114,13 @@ function Docs() {
             {activeItem.toUpperCase()}
           </div>
 
+{selectedComponent ? (
+  <ComponentDetails
+    activeItem={activeItem}
+    data={selectedComponent}
+  />
+) : (
+  <>
           <section className="docs__hero">
             <DocsScene />
 
@@ -265,6 +275,8 @@ export default App;`}</code>
               </pre>
             </div>
           </section>
+          </>
+)}
         </section>
       </div>
       <AssistantWidget />
