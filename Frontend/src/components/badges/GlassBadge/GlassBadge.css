@@ -1,0 +1,63 @@
+.rose-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: -moz-fit-content;
+  width: fit-content;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+}
+.rose-badge.small {
+  padding: 5px 10px;
+  font-size: 11px;
+}
+.rose-badge.medium {
+  padding: 7px 13px;
+  font-size: 12px;
+}
+.rose-badge.large {
+  padding: 9px 16px;
+  font-size: 14px;
+}
+.rose-badge.default {
+  color: var(--rose-text);
+  background: var(--rose-glass);
+  border-color: var(--rose-glass-border);
+}
+.rose-badge.primary {
+  color: #7155a8;
+  background: rgba(113, 85, 168, 0.13);
+  border-color: rgba(113, 85, 168, 0.25);
+}
+.rose-badge.success {
+  color: #26845c;
+  background: rgba(65, 180, 125, 0.13);
+  border-color: rgba(65, 180, 125, 0.25);
+}
+.rose-badge.warning {
+  color: #a66b20;
+  background: rgba(230, 170, 70, 0.14);
+  border-color: rgba(230, 170, 70, 0.25);
+}
+.rose-badge.danger {
+  color: #c34f60;
+  background: rgba(220, 80, 100, 0.12);
+  border-color: rgba(220, 80, 100, 0.25);
+}
+.rose-badge.info {
+  color: #398c9a;
+  background: rgba(103, 201, 216, 0.14);
+  border-color: rgba(103, 201, 216, 0.25);
+}
+
+.rose-badge-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: currentColor;
+}/*# sourceMappingURL=GlassBadge.css.map */
