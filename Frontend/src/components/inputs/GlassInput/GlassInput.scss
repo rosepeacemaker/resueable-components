@@ -1,0 +1,71 @@
+
+.rose-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 100%;
+}
+
+.rose-input-label {
+  color: var(--rose-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.rose-input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--rose-glass-border);
+  background: var(--rose-glass);
+  backdrop-filter: blur(var(--rose-blur));
+  color: var(--rose-text);
+  border-radius: 12px;
+  outline: none;
+  font: inherit;
+  transition: all 0.25s ease;
+
+  &::placeholder {
+    color: var(--rose-text);
+    opacity: 0.45;
+  }
+
+  &:focus {
+    border-color: var(--rose-primary);
+    box-shadow: 0 0 0 3px rgba(113, 85, 168, 0.13);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &.small {
+    padding: 9px 13px;
+    font-size: 13px;
+  }
+
+  &.medium {
+    padding: 12px 15px;
+    font-size: 14px;
+  }
+
+  &.large {
+    padding: 16px 18px;
+    font-size: 16px;
+  }
+
+  &.has-error {
+    border-color: #dc626f;
+  }
+}
+
+.rose-input-message {
+  color: var(--rose-text);
+  opacity: 0.65;
+  font-size: 12px;
+
+  &.error {
+    color: #dc626f;
+    opacity: 1;
+  }
+}
