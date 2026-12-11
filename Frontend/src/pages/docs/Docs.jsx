@@ -9,6 +9,8 @@ import GlassCard from "../../components/cards";
 import GlassButton from "../../components/buttons/GlassButton/GlassButton";
 import { componentDocs } from "../../config/componentDocs";
 import ComponentDetails from "./componentsPlayground/ComponentDetails";
+import GlassInput from "../../components/inputs/GlassInput";
+import GlassBadge from "../../components/badges/GlassBadge";
 
 function Docs() {
   const [activeItem, setActiveItem] = useState("Introduction");
@@ -44,6 +46,42 @@ function Docs() {
 
   return (
     <main className="docs">
+      {/* for check */}
+
+      <section className="docs__section">
+  <h2>New ALPHA UI Components</h2>
+
+  <h3>GlassInput</h3>
+
+  <div style={{ maxWidth: "400px", marginBottom: "25px" }}>
+    <GlassInput
+      label="Email Address"
+      placeholder="Enter your email"
+      helperText="We'll never share your email."
+    />
+
+    <GlassInput
+      label="Username"
+      placeholder="Enter username"
+      error="Username is required."
+    />
+  </div>
+
+  <h3>GlassBadge</h3>
+
+  <div style={{
+    display: "flex",
+    gap: "12px",
+    flexWrap: "wrap"
+  }}>
+    <GlassBadge variant="default">Default</GlassBadge>
+    <GlassBadge variant="primary">Primary</GlassBadge>
+    <GlassBadge variant="success" dot>Success</GlassBadge>
+    <GlassBadge variant="warning" dot>Pending</GlassBadge>
+    <GlassBadge variant="danger">Error</GlassBadge>
+    <GlassBadge variant="info">Information</GlassBadge>
+  </div>
+</section>
 
       <header className="docs__header">
         <div className="docs__brand">
