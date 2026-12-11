@@ -48,40 +48,7 @@ function Docs() {
     <main className="docs">
       {/* for check */}
 
-      <section className="docs__section">
-  <h2>New ALPHA UI Components</h2>
 
-  <h3>GlassInput</h3>
-
-  <div style={{ maxWidth: "400px", marginBottom: "25px" }}>
-    <GlassInput
-      label="Email Address"
-      placeholder="Enter your email"
-      helperText="We'll never share your email."
-    />
-
-    <GlassInput
-      label="Username"
-      placeholder="Enter username"
-      error="Username is required."
-    />
-  </div>
-
-  <h3>GlassBadge</h3>
-
-  <div style={{
-    display: "flex",
-    gap: "12px",
-    flexWrap: "wrap"
-  }}>
-    <GlassBadge variant="default">Default</GlassBadge>
-    <GlassBadge variant="primary">Primary</GlassBadge>
-    <GlassBadge variant="success" dot>Success</GlassBadge>
-    <GlassBadge variant="warning" dot>Pending</GlassBadge>
-    <GlassBadge variant="danger">Error</GlassBadge>
-    <GlassBadge variant="info">Information</GlassBadge>
-  </div>
-</section>
 
       <header className="docs__header">
         <div className="docs__brand">

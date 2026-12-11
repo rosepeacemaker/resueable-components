@@ -69,5 +69,43 @@ export default Example;`,
 
     variants: ["default", "outlined", "elevated"],
     sizes: ["small", "medium", "large"]
+  },
+
+  Inputs: {
+    title: "Glass Input",
+    subtitle: "Beautiful and flexible input fields for modern interfaces.",
+    description:
+      "GlassInput provides reusable input fields with labels, helper text, validation errors and multiple sizes.",
+
+    installation: `import GlassInput from "../../components/inputs/GlassInput";`,
+
+    usage: `import GlassInput from "../../components/inputs/GlassInput";
+
+function Example() {
+  return (
+    <GlassInput
+      label="Email Address"
+      placeholder="Enter your email"
+      helperText="We'll never share your email."
+    />
+  );
+}
+
+export default Example;`,
+
+    props: [
+      { name: "label", type: "string", default: "-", description: "Input label." },
+      { name: "placeholder", type: "string", default: "Enter text...", description: "Placeholder text." },
+      { name: "type", type: "string", default: "text", description: "HTML input type." },
+      { name: "value", type: "string", default: "-", description: "Controlled input value." },
+      { name: "onChange", type: "function", default: "-", description: "Handles input changes." },
+      { name: "error", type: "string", default: "-", description: "Displays validation error." },
+      { name: "helperText", type: "string", default: "-", description: "Displays supporting text." },
+      { name: "size", type: "string", default: "medium", description: "Controls input size." },
+      { name: "disabled", type: "boolean", default: "false", description: "Disables the input." }
+    ],
+
+    variants: ["default"],
+    sizes: ["small", "medium", "large"]
   }
 };

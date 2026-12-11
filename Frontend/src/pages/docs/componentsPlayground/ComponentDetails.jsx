@@ -3,9 +3,16 @@ import { useState } from "react";
 import GlassButton from "../../../components/buttons/GlassButton/GlassButton";
 import GlassCard from "../../../components/cards";
 import "./ComponentDetails.scss";
+import GlassInput from "../../../components/inputs/GlassInput";
+
+
+
 
 function ComponentDetails({ activeItem, data }) {
+ 
   const isButton = activeItem === "Buttons";
+  const isCard = activeItem === "Cards";
+  const isInput = activeItem === "Inputs";
 
   const [cardTitle, setCardTitle] = useState("Welcome to ALPHA UI");
   const [cardDescription, setCardDescription] = useState(
@@ -25,19 +32,22 @@ function ComponentDetails({ activeItem, data }) {
   <button>Explore Components</button>
 </GlassCard>`;
 
-const codeToCopy = isButton ? data.usage : generatedCode;
+  const codeToCopy = isCard ? generatedCode : data.usage;
 
-const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState(false);
 
-const handleCopy = async () => {
-  try {
-    await navigator.clipboard.writeText(codeToCopy);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  } catch (error) {
-    console.error("Unable to copy code:", error);
-  }
-};
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(codeToCopy);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch (error) {
+      console.error("Unable to copy code:", error);
+    }
+  };
+
+
+
 
   return (
     <div className="component-details">
@@ -77,7 +87,28 @@ const handleCopy = async () => {
               <GlassButton loading>Loading</GlassButton>
               <GlassButton disabled>Disabled</GlassButton>
             </div>
-          ) : (
+          ) : isInput ? (
+  <div style={{ maxWidth: "430px", display: "grid", gap: "22px" }}>
+    <GlassInput
+      label="Email Address"
+      placeholder="Enter your email"
+      helperText="We'll never share your email."
+    />
+
+    <GlassInput
+      label="Username"
+      placeholder="Enter username"
+      error="Username is required."
+    />
+
+    <GlassInput
+      label="Password"
+      type="password"
+      placeholder="Enter password"
+      size="large"
+    />
+  </div>
+) : (
             <div className="component-details__card-list">
               <GlassCard
                 title={cardTitle}
@@ -96,7 +127,7 @@ const handleCopy = async () => {
         </div>
       </section>
 
-      {!isButton && (
+      {isCard && (
         <section className="component-details__section">
           <div className="component-details__heading">
             <span>02 / CUSTOMIZE</span>
@@ -226,7 +257,58 @@ const handleCopy = async () => {
         </div>
 
         <pre className="component-details__code">
-          <code>{isButton ? data.usage : generatedCode}</code>
+          <code>
+           {isButton ? (
+  <div className="component-details__button-list">
+    {data.variants.map((variant) => (
+      <GlassButton key={variant} variant={variant}>
+        {variant}
+      </GlassButton>
+    ))}
+    {data.sizes.map((size) => (
+      <GlassButton key={size} size={size}>
+        {size}
+      </GlassButton>
+    ))}
+    <GlassButton loading>Loading</GlassButton>
+    <GlassButton disabled>Disabled</GlassButton>
+  </div>
+) : isInput ? (
+  <div style={{ maxWidth: "430px", display: "grid", gap: "22px" }}>
+    <GlassInput
+      label="Email Address"
+      placeholder="Enter your email"
+      helperText="We'll never share your email."
+    />
+    <GlassInput
+      label="Username"
+      placeholder="Enter username"
+      error="Username is required."
+    />
+    <GlassInput
+      label="Password"
+      type="password"
+      placeholder="Enter password"
+      size="large"
+    />
+  </div>
+) : (
+  <div className="component-details__card-list">
+    {data.variants.map((variant) => (
+      <GlassCard
+        key={variant}
+        title={`${variant} Card`}
+        description="Beautiful reusable content for your next project."
+        variant={variant}
+        padding="medium"
+      >
+        <span className="component-details__card-label">
+          ALPHA UI
+        </span>
+      </GlassCard>
+    ))}
+  </div>
+)}</code>
         </pre>
       </section>
     </div>
