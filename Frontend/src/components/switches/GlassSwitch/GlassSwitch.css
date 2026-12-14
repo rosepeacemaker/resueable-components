@@ -1,0 +1,51 @@
+.rose-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  width: -moz-fit-content;
+  width: fit-content;
+}
+.rose-switch input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.rose-switch__track {
+  width: 46px;
+  height: 25px;
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  border: 1px solid rgba(161, 139, 203, 0.4);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.1);
+  transition: 0.25s ease;
+}
+.rose-switch__thumb {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #eee8fa;
+  transition: transform 0.25s ease;
+}
+.rose-switch__label {
+  color: var(--rose-text, #eee8fa);
+  font-size: 14px;
+}
+input:checked + .rose-switch__track {
+  background: #7155a8;
+  border-color: #7155a8;
+}
+input:checked + .rose-switch__track .rose-switch__thumb {
+  transform: translateX(21px);
+  background: white;
+}
+input:focus-visible + .rose-switch__track {
+  outline: 3px solid rgba(161, 139, 203, 0.3);
+}
+.rose-switch.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}/*# sourceMappingURL=GlassSwitch.css.map */
