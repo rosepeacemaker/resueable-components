@@ -1,0 +1,52 @@
+.rose-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  cursor: pointer;
+  width: -moz-fit-content;
+  width: fit-content;
+}
+.rose-checkbox input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.rose-checkbox__box {
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(161, 139, 203, 0.55);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  transition: 0.2s ease;
+}
+.rose-checkbox__box svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: white;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+.rose-checkbox__label {
+  color: var(--rose-text, #eee8fa);
+  font-size: 14px;
+}
+.rose-checkbox input:checked + .rose-checkbox__box {
+  background: #7155a8;
+  border-color: #7155a8;
+}
+.rose-checkbox input:checked + .rose-checkbox__box svg {
+  opacity: 1;
+}
+.rose-checkbox input:focus-visible + .rose-checkbox__box {
+  outline: 3px solid rgba(161, 139, 203, 0.3);
+}
+.rose-checkbox.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}/*# sourceMappingURL=GlassCheckbox.css.map */
