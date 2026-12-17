@@ -1,0 +1,49 @@
+.rose-tooltip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+.rose-tooltip__content {
+  position: absolute;
+  z-index: 100;
+  width: -moz-max-content;
+  width: max-content;
+  max-width: 220px;
+  padding: 9px 13px;
+  border: 1px solid rgba(161, 139, 203, 0.3);
+  border-radius: 9px;
+  background: #292333;
+  color: #f5f2f9;
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: 0.2s ease;
+}
+.rose-tooltip:hover .rose-tooltip__content, .rose-tooltip:focus-within .rose-tooltip__content {
+  opacity: 1;
+  visibility: visible;
+}
+.rose-tooltip--top .rose-tooltip__content {
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+.rose-tooltip--bottom .rose-tooltip__content {
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+.rose-tooltip--left .rose-tooltip__content {
+  right: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+.rose-tooltip--right .rose-tooltip__content {
+  left: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%);
+}/*# sourceMappingURL=GlassTooltip.css.map */
