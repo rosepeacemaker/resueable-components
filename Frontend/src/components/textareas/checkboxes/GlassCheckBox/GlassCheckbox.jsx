@@ -3,14 +3,16 @@ import "./GlassCheckbox.scss";
 
 function GlassCheckbox({
   label = "Accept terms and conditions",
-  checked,
+  checked = false,
   onChange,
   disabled = false,
   className = "",
   ...rest
 }) {
   return (
-    <label className={`rose-checkbox ${disabled ? "disabled" : ""} ${className}`}>
+    <label
+      className={`rose-checkbox ${disabled ? "disabled" : ""} ${className}`}
+    >
       <input
         type="checkbox"
         checked={checked}
@@ -25,7 +27,9 @@ function GlassCheckbox({
         </svg>
       </span>
 
-      {label && <span className="rose-checkbox__label">{label}</span>}
+      {label && (
+        <span className="rose-checkbox__label">{label}</span>
+      )}
     </label>
   );
 }
