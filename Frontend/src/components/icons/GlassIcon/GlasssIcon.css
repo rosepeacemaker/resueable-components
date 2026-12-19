@@ -1,0 +1,14 @@
+.rose-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 0;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+.rose-icon svg {
+  display: block;
+}
+.rose-icon:hover {
+  transform: scale(1.08);
+}/*# sourceMappingURL=GlasssIcon.css.map */
