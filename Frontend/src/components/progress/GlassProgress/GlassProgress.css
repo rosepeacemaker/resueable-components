@@ -1,0 +1,36 @@
+.rose-progress {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.rose-progress__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: var(--rose-text, #eee8fa);
+  font-size: 13px;
+  font-weight: 600;
+}
+.rose-progress__track {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 30px;
+  background: rgba(161, 139, 203, 0.16);
+}
+.rose-progress__fill {
+  height: 100%;
+  border-radius: inherit;
+  transition: width 0.4s ease;
+  box-shadow: 0 0 12px rgba(113, 85, 168, 0.2);
+}
+.rose-progress--small .rose-progress__track {
+  height: 5px;
+}
+.rose-progress--medium .rose-progress__track {
+  height: 9px;
+}
+.rose-progress--large .rose-progress__track {
+  height: 14px;
+}/*# sourceMappingURL=GlassProgress.css.map */
