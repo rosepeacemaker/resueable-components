@@ -1,0 +1,53 @@
+.rose-alert {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 16px 18px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  backdrop-filter: blur(12px);
+}
+.rose-alert__content {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.rose-alert__title {
+  font-size: 14px;
+  font-weight: 700;
+}
+.rose-alert__message {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.rose-alert__close {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 22px;
+  cursor: pointer;
+  line-height: 1;
+}
+.rose-alert--success {
+  color: #398b68;
+  background: rgba(103, 201, 160, 0.12);
+  border-color: rgba(103, 201, 160, 0.3);
+}
+.rose-alert--error {
+  color: #d45c70;
+  background: rgba(229, 107, 122, 0.1);
+  border-color: rgba(229, 107, 122, 0.3);
+}
+.rose-alert--warning {
+  color: #b58a42;
+  background: rgba(235, 190, 100, 0.12);
+  border-color: rgba(235, 190, 100, 0.3);
+}
+.rose-alert--info {
+  color: #8d78ba;
+  background: rgba(161, 139, 203, 0.12);
+  border-color: rgba(161, 139, 203, 0.3);
+}/*# sourceMappingURL=GlassAlert.css.map */
