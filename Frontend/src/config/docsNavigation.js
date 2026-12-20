@@ -12,6 +12,15 @@ import {
   Box,
   CircleHelp,
   Move3D,
+  UserRound,
+  CheckSquare,
+  ToggleRight,
+  MessageSquare,
+  TextCursorInput,
+  Image,
+  ChartNoAxesColumn,
+  Loader,
+  PanelsTopLeft,
 } from "lucide-react";
 
 export const navigation = [
@@ -39,8 +48,17 @@ export const navigation = [
       { label: "Buttons", icon: MousePointer2 },
       { label: "Cards", icon: Layers },
       { label: "Inputs", icon: CircleHelp },
+      { label: "Textareas", icon: TextCursorInput },
+      { label: "Checkboxes", icon: CheckSquare },
+      { label: "Switches", icon: ToggleRight },
+      { label: "Avatars", icon: UserRound },
+      { label: "Tooltips", icon: MessageSquare },
+      { label: "Icons", icon: Image },
+      { label: "Progress", icon: ChartNoAxesColumn },
+      { label: "Skeletons", icon: Loader },
       { label: "Navigation", icon: Move3D },
       { label: "Feedback", icon: Sparkles },
+      { label: "Typography", icon: Type },
     ],
   },
   {
